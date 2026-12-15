@@ -1,0 +1,183 @@
+@import 'tailwindcss';
+@import './tokens.css';
+@import './fonts.css';
+
+@theme {
+  --color-electric-blue: #101fad;
+  --color-signal-orange: #ff641c;
+  --color-warm-white: #f5f0e6;
+  --color-carbon: #111111;
+  --color-deep-blue: #0a1478;
+  --color-burnt-orange: #c63d08;
+
+  --font-display: 'Archivo Black', 'Archivo Black Fallback', Impact, sans-serif;
+  --font-sans: 'Inter', 'Inter Fallback', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', 'IBM Plex Mono Fallback', ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-primary);
+    color: var(--text-on-blue);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: var(--leading-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-width: 320px;
+    background-color: var(--bg-primary);
+    color: var(--text-on-blue);
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  /* Orange accessible focus indicator across all interactive elements */
+  :focus-visible {
+    outline: 2px solid var(--focus-color);
+    outline-offset: 4px;
+    border-radius: 0;
+  }
+
+  ::selection {
+    background-color: var(--color-signal-orange);
+    color: var(--color-carbon);
+  }
+}
+
+/* Global fixed grain overlay: isolated compositor layer, no mix-blend-mode, no animation */
+.oddly-grain-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--grain-z-index);
+  pointer-events: none;
+  background-image: url('/textures/noise_light_tile_512.png');
+  background-repeat: repeat;
+  background-size: var(--grain-tile-size) var(--grain-tile-size);
+  transform: translateZ(0);
+  contain: strict;
+  user-select: none;
+}
+
+/* Typography helpers with font-size-adjust for zero CLS */
+.type-display {
+  font-family: var(--font-display);
+  font-size: var(--text-display);
+  line-height: var(--leading-display);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0em;
+  font-size-adjust: cap-height from-font;
+}
+
+.type-mono {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-mono);
+  font-size-adjust: from-font;
+}
+
+.type-body {
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  font-size-adjust: from-font;
+}
+
+/* Skip link for keyboard navigation */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  background-color: var(--color-carbon);
+  color: var(--color-warm-white);
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+  border: 2px solid var(--color-signal-orange);
+}
+
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+}
+
+/* 10-degree right lean on single accent headline word (NOISE.) */
+.oddly-lean {
+  display: inline-block;
+  transform: skewX(-10deg);
+  transform-origin: bottom left;
+}
+
+/* Vertical rail label */
+.oddly-vertical-rail {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+/* Pre-rendered Deep Blue soft shadow ellipse container (zero runtime CSS blur) */
+.oddly-product-shadow {
+  pointer-events: none;
+}
+
+/* Hero custom cursor mode only over product on fine pointers */
+@media (pointer: fine) {
+  .oddly-product-hitarea {
+    cursor: none;
+  }
+}
+
+/* Slow 60s footer marquee (pauses on hover & reduced motion) */
+@keyframes oddly-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.oddly-marquee-track {
+  animation: oddly-marquee 60s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .oddly-marquee-track {
+    animation: none;
+  }
+}
+
+/* Hardware range slider for Sound Lab (no rounded glows) */
+.oddly-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 2px;
+  background: var(--color-warm-white);
+  outline: none;
+}
+
+.oddly-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  background: var(--color-signal-orange);
+  border: 1.5px solid var(--color-warm-white);
+  border-radius: 0;
+  cursor: pointer;
+}
+
+.oddly-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  background: var(--color-signal-orange);
+  border: 1.5px solid var(--color-warm-white);
+  border-radius: 0;
+  cursor: pointer;
+}

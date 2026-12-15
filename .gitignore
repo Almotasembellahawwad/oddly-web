@@ -1,0 +1,14 @@
+node_modules/
+dist/
+*.tsbuildinfo
+.oddly-data/
+.env
+.env.*
+Object 001 V4/
+ODDLY-brand-pack/
+*.blend
+*.glb
+*.zip
+/*.png
+/*.pdf
+README.txt

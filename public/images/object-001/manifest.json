@@ -1,0 +1,303 @@
+{
+  "name": "Object 001 V4",
+  "projection": "perspective",
+  "width": 800,
+  "height": 525,
+  "frameCount": 72,
+  "format": "webp",
+  "alpha": true,
+  "degreesPerFrame": 5,
+  "startingView": "approved studio hero",
+  "rotationDirection": "clockwise viewed from above",
+  "repeatFirstFrameAtEnd": true,
+  "frames": [
+    {
+      "src": "orbit/frame-000.webp",
+      "angle": 0
+    },
+    {
+      "src": "orbit/frame-001.webp",
+      "angle": 5
+    },
+    {
+      "src": "orbit/frame-002.webp",
+      "angle": 10
+    },
+    {
+      "src": "orbit/frame-003.webp",
+      "angle": 15
+    },
+    {
+      "src": "orbit/frame-004.webp",
+      "angle": 20
+    },
+    {
+      "src": "orbit/frame-005.webp",
+      "angle": 25
+    },
+    {
+      "src": "orbit/frame-006.webp",
+      "angle": 30
+    },
+    {
+      "src": "orbit/frame-007.webp",
+      "angle": 35
+    },
+    {
+      "src": "orbit/frame-008.webp",
+      "angle": 40
+    },
+    {
+      "src": "orbit/frame-009.webp",
+      "angle": 45
+    },
+    {
+      "src": "orbit/frame-010.webp",
+      "angle": 50
+    },
+    {
+      "src": "orbit/frame-011.webp",
+      "angle": 55
+    },
+    {
+      "src": "orbit/frame-012.webp",
+      "angle": 60
+    },
+    {
+      "src": "orbit/frame-013.webp",
+      "angle": 65
+    },
+    {
+      "src": "orbit/frame-014.webp",
+      "angle": 70
+    },
+    {
+      "src": "orbit/frame-015.webp",
+      "angle": 75
+    },
+    {
+      "src": "orbit/frame-016.webp",
+      "angle": 80
+    },
+    {
+      "src": "orbit/frame-017.webp",
+      "angle": 85
+    },
+    {
+      "src": "orbit/frame-018.webp",
+      "angle": 90
+    },
+    {
+      "src": "orbit/frame-019.webp",
+      "angle": 95
+    },
+    {
+      "src": "orbit/frame-020.webp",
+      "angle": 100
+    },
+    {
+      "src": "orbit/frame-021.webp",
+      "angle": 105
+    },
+    {
+      "src": "orbit/frame-022.webp",
+      "angle": 110
+    },
+    {
+      "src": "orbit/frame-023.webp",
+      "angle": 115
+    },
+    {
+      "src": "orbit/frame-024.webp",
+      "angle": 120
+    },
+    {
+      "src": "orbit/frame-025.webp",
+      "angle": 125
+    },
+    {
+      "src": "orbit/frame-026.webp",
+      "angle": 130
+    },
+    {
+      "src": "orbit/frame-027.webp",
+      "angle": 135
+    },
+    {
+      "src": "orbit/frame-028.webp",
+      "angle": 140
+    },
+    {
+      "src": "orbit/frame-029.webp",
+      "angle": 145
+    },
+    {
+      "src": "orbit/frame-030.webp",
+      "angle": 150
+    },
+    {
+      "src": "orbit/frame-031.webp",
+      "angle": 155
+    },
+    {
+      "src": "orbit/frame-032.webp",
+      "angle": 160
+    },
+    {
+      "src": "orbit/frame-033.webp",
+      "angle": 165
+    },
+    {
+      "src": "orbit/frame-034.webp",
+      "angle": 170
+    },
+    {
+      "src": "orbit/frame-035.webp",
+      "angle": 175
+    },
+    {
+      "src": "orbit/frame-036.webp",
+      "angle": 180
+    },
+    {
+      "src": "orbit/frame-037.webp",
+      "angle": 185
+    },
+    {
+      "src": "orbit/frame-038.webp",
+      "angle": 190
+    },
+    {
+      "src": "orbit/frame-039.webp",
+      "angle": 195
+    },
+    {
+      "src": "orbit/frame-040.webp",
+      "angle": 200
+    },
+    {
+      "src": "orbit/frame-041.webp",
+      "angle": 205
+    },
+    {
+      "src": "orbit/frame-042.webp",
+      "angle": 210
+    },
+    {
+      "src": "orbit/frame-043.webp",
+      "angle": 215
+    },
+    {
+      "src": "orbit/frame-044.webp",
+      "angle": 220
+    },
+    {
+      "src": "orbit/frame-045.webp",
+      "angle": 225
+    },
+    {
+      "src": "orbit/frame-046.webp",
+      "angle": 230
+    },
+    {
+      "src": "orbit/frame-047.webp",
+      "angle": 235
+    },
+    {
+      "src": "orbit/frame-048.webp",
+      "angle": 240
+    },
+    {
+      "src": "orbit/frame-049.webp",
+      "angle": 245
+    },
+    {
+      "src": "orbit/frame-050.webp",
+      "angle": 250
+    },
+    {
+      "src": "orbit/frame-051.webp",
+      "angle": 255
+    },
+    {
+      "src": "orbit/frame-052.webp",
+      "angle": 260
+    },
+    {
+      "src": "orbit/frame-053.webp",
+      "angle": 265
+    },
+    {
+      "src": "orbit/frame-054.webp",
+      "angle": 270
+    },
+    {
+      "src": "orbit/frame-055.webp",
+      "angle": 275
+    },
+    {
+      "src": "orbit/frame-056.webp",
+      "angle": 280
+    },
+    {
+      "src": "orbit/frame-057.webp",
+      "angle": 285
+    },
+    {
+      "src": "orbit/frame-058.webp",
+      "angle": 290
+    },
+    {
+      "src": "orbit/frame-059.webp",
+      "angle": 295
+    },
+    {
+      "src": "orbit/frame-060.webp",
+      "angle": 300
+    },
+    {
+      "src": "orbit/frame-061.webp",
+      "angle": 305
+    },
+    {
+      "src": "orbit/frame-062.webp",
+      "angle": 310
+    },
+    {
+      "src": "orbit/frame-063.webp",
+      "angle": 315
+    },
+    {
+      "src": "orbit/frame-064.webp",
+      "angle": 320
+    },
+    {
+      "src": "orbit/frame-065.webp",
+      "angle": 325
+    },
+    {
+      "src": "orbit/frame-066.webp",
+      "angle": 330
+    },
+    {
+      "src": "orbit/frame-067.webp",
+      "angle": 335
+    },
+    {
+      "src": "orbit/frame-068.webp",
+      "angle": 340
+    },
+    {
+      "src": "orbit/frame-069.webp",
+      "angle": 345
+    },
+    {
+      "src": "orbit/frame-070.webp",
+      "angle": 350
+    },
+    {
+      "src": "orbit/frame-071.webp",
+      "angle": 355
+    }
+  ]
+}

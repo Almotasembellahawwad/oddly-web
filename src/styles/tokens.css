@@ -1,0 +1,66 @@
+/* ODDLY® Design Tokens — Single Source of Truth */
+:root {
+  /* Core Brand Palette */
+  --color-electric-blue: #101fad;
+  --color-signal-orange: #ff641c;
+  --color-warm-white: #f5f0e6;
+  --color-carbon: #111111;
+
+  /* Depth Tones (product shadow & 3D renders only) */
+  --color-deep-blue: #0a1478;
+  --color-burnt-orange: #c63d08;
+
+  /* Semantic Aliases */
+  --bg-primary: var(--color-electric-blue);
+  --bg-light: var(--color-warm-white);
+  --text-on-blue: var(--color-warm-white);
+  --text-on-light: var(--color-carbon);
+  --accent: var(--color-signal-orange);
+  --focus-color: var(--color-signal-orange);
+
+  /* Typography Families */
+  --font-display: 'Archivo Black', 'Archivo Black Fallback', Impact, sans-serif;
+  --font-sans: 'Inter', 'Inter Fallback', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', 'IBM Plex Mono Fallback', ui-monospace, monospace;
+
+  /* Type Scale */
+  --text-display: clamp(3.75rem, 10.45vw, 9.375rem);
+  --leading-display: 0.86;
+  --text-heading: clamp(2rem, 3.6vw, 3.5rem);
+  --text-subhead: clamp(1.25rem, 1.8vw, 1.875rem);
+  --text-body: 1rem;
+  --leading-body: 1.5;
+  --text-nav: clamp(0.6875rem, 0.86vw, 0.875rem);
+  --text-micro: clamp(0.625rem, 0.76vw, 0.75rem);
+  --tracking-mono: 0.12em;
+  --tracking-micro: 0.1em;
+
+  /* Technical Line Weights & Radii */
+  --line-hair: 1.5px;
+  --line-medium: 2px;
+  --line-cta: 3px;
+  --radius-none: 0px;
+
+  /* Grain Overlay */
+  --grain-tile-size: 512px;
+  --grain-z-index: 90;
+
+  /* Part 2 Motion Tokens (fast, dry, mechanical — no bounce or elastic) */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-inout: cubic-bezier(0.65, 0, 0.35, 1);
+  --duration-micro: 150ms;
+  --duration-ui: 300ms;
+  --duration-reveal: 800ms;
+  --duration-wipe: 800ms;
+  --duration-hero: 2200ms;
+  --stagger: 60ms;
+}
+
+/* Proportional ultra-wide step-up (1920px–2560px+) so 2560x1440 matches reference 1:1 */
+@media (min-width: 1920px) {
+  :root {
+    --text-display: clamp(9.375rem, 10.55vw, 16.875rem);
+    --text-nav: clamp(0.875rem, 0.86vw, 1.375rem);
+    --text-micro: clamp(0.75rem, 0.75vw, 1.2rem);
+  }
+}
