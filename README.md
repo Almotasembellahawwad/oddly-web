@@ -1,66 +1,47 @@
-# ODDLY® — Object 001 Web Experience
+<p align="center">
+  <img src="src/assets/logo/oddly_wordmark_blue.svg" width="180" alt="ODDLY">
+</p>
 
-Built with React, TypeScript, Vite, Tailwind CSS, Framer Motion (`LazyMotion` + `domAnimation`), Lenis smooth scroll, and a Web Audio sprite system. Matches [hero_reference_2560x1440.png](hero_reference_2560x1440.png) and [ODDLY_Brand_Guidelines_v1.pdf](ODDLY_Brand_Guidelines_v1.pdf).
+<h1 align="center">Object 001</h1>
 
-## Project Structure
+<p align="center">A portable speaker concept in Signal Orange aluminium and frosted glass.</p>
 
-```text
-public/
-  audio/               # A minor pentatonic hardware audio sprite (.webm opus + .m4a aac)
-  fonts/               # Self-hosted WOFF2 fonts (Archivo Black, Inter, IBM Plex Mono)
-  images/              # Optimized AVIF, WebP, and PNG product & macro renders
-  textures/            # Tileable 512px light grain overlay (noise_light_tile_512.png)
-  favicon.ico          # Brand icons
-src/
-  assets/
-    graphics/          # Cleaned vector graphics from 03_graphics/
-    logo/              # Cleaned ODDLY® wordmarks & marks from 01_logo/
-  audio/
-    soundEngine.ts     # Lazy-loaded Web Audio sprite player, AnalyserNode, StereoPanner
-  components/
-    BagDrawer.tsx      # Interactive Bag counter panel (ESC-closable, data-lenis-prevent)
-    FixedProductStage.tsx # Hero entrance, 1-viewport scroll scrub, orbit split, pointer parallax
-    GrainOverlay.tsx   # Fixed full-viewport noise texture overlay
-    Header.tsx         # Scroll hide/show header, static wordmark, SOUND toggle, rolling BAG digits
-    Hero.tsx           # Hero composition, split-line reveal, Scramble, telemetry & ticker
-    MaterialStudy.tsx  # Section 2: Warm White circle wipe, parallax macros, pointer crosshair
-    ObjectSpec.tsx     # Section 3: Interactive hotspots, macro crossfade, count-up spec table
-    ProductCursor.tsx  # 12px->56px Warm White ring cursor (DRAG / OPEN / TURN IT UP)
-    RevealPrimitives.tsx # Reusable RuleReveal, ImageClipReveal, and NumberCountUp
-    ScrambleText.tsx   # Accessible letter-scramble reveal & hover effect
-    SoundLabFooter.tsx # Section 4 AnalyserNode waveform + Section 5 wordmark, marquee & PAUSE MOTION
-  context/
-    MotionControlContext.tsx # OS reduced motion + user PAUSE MOTION + Lenis smooth scroll bridge
-    SoundContext.tsx   # Sound OFF/ON state (localStorage), volume, hero reignite
-  styles/
-    fonts.css          # @font-face declarations + metric-matched fallback overrides
-    tokens.css         # Single source of truth for color, typography & motion tokens
-    index.css          # Tailwind CSS entry, @theme binding, base, marquee & slider styles
-  App.tsx              # Root layout wrapped in LazyMotion, MotionConfig, Sound & Motion providers
+![Object 001 in the studio, with its perforated orange grille and engraved glass end cap](public/images/object-001/social.jpg)
+
+ODDLY’s first audio object is presented through a scroll-driven 360° turntable, an exploded assembly and an interactive Sound Lab. The V4 model’s grille has 1,161 through-holes, each with a chamfered edge.
+
+## Object study
+
+| Material | Assembly |
+| --- | --- |
+| ![Macro showing the metal around the grille perforations](public/images/object-001/grille.webp) | ![Exploded view showing the grille, liner, controls, seals and glass caps](public/images/object-001/exploded.webp) |
+| Anodised aluminium, chamfered perforations and a dark acoustic liner. | Separate caps, seals and controls from the V4 Blender model. |
+
+![Object 001 beside a notebook, showing its carry loop and recessed USB-C port](public/images/object-001/desk.webp)
+
+## Explore the site
+
+| Page | What you’ll find |
+| --- | --- |
+| `/` · `/objects/` | The ODDLY homepage and collection. |
+| `/objects/object-001/` | 72 rendered WebP frames, a manual angle slider and the exploded assembly. |
+| `/sound-lab/` | The ODDLY signature motif, pitch controls and a live waveform. |
+| `/process/` · `/about/` | The design process and the brand behind the object. |
+| `/contact/` · `/bag/` · `/checkout/` | Enquiries, a browser-saved bag and launch updates. |
+
+## Run locally
+
+Use Node.js 24 and npm.
+
+```sh
+npm ci
+npm run dev
 ```
 
-## Design & Motion Tokens
+Run `npm run build` to create the site in `dist/`. Use `npm run preview` to check that build locally. The project uses React, TypeScript, Vite, Tailwind CSS, Framer Motion, Lenis and Web Audio.
 
-All color, typography, line weight, grain, and motion tokens live in **`src/styles/tokens.css`** (and `@theme` in **`src/styles/index.css`**):
-- Colors: `--color-electric-blue`, `--color-signal-orange`, `--color-warm-white`, `--color-carbon`, `--color-deep-blue`, `--color-burnt-orange`
-- Easing: `--ease-out` (`cubic-bezier(0.16, 1, 0.3, 1)`), `--ease-inout` (`cubic-bezier(0.65, 0, 0.35, 1)`)
-- Durations: `--duration-micro` (150ms), `--duration-ui` (300ms), `--duration-reveal` (800ms), `--duration-wipe` (800ms), `--duration-hero` (2200ms)
+## Publish to GitHub Pages
 
-## Scripts
+Set the Pages source to **GitHub Actions**, then run **Publish to GitHub Pages** from the Actions tab. The workflow builds for the repository’s base path and generates a separate HTML entry point for each route, page descriptions, canonical URLs, social previews, structured data and a sitemap. Local builds with no `ODDLY_SITE_URL` request `noindex`.
 
-- `npm run dev` — Start local Vite dev server
-- `npm run build` — Typecheck (`tsc -b`) and build optimized production bundle in `dist/`
-- `npm run preview` — Preview production build locally
-
-## Site routes
-
-- `/` is the ODDLY homepage.
-- `/objects` and `/objects/object-001` open the collection and product experience. The product page uses the V4 WebP sequence in `public/images/object-001/orbit` and provides both a scroll-controlled view and an angle slider.
-- `/sound-lab`, `/process`, `/about`, and `/contact` are standalone pages.
-- `/bag` keeps saved items in the browser. `/checkout` collects launch interest for the current concept.
-
-The contact and launch forms post to `/api/enquiries`. Both `npm run dev` and `npm run preview` run that endpoint and write submissions to `.oddly-data/enquiries.jsonl`. Set `ODDLY_INBOX_DIR` to use a separate private, persistent storage directory. A static deployment of `dist/` needs an equivalent server endpoint and a fallback to `index.html` for the page routes. Form records are stored for follow-up. Payment and email delivery require live service integrations.
-
-## GitHub Pages
-
-Choose **GitHub Actions** as the Pages source, then run **Publish to GitHub Pages**. The workflow builds with the Pages URL and repository path, creates HTML for each route, and generates canonical URLs, social metadata, structured data and a sitemap. A build without `ODDLY_SITE_URL` uses `noindex` for local review. To enable forms on Pages, set the repository Actions variable `ODDLY_ENQUIRIES_URL` to a hosted HTTPS endpoint that accepts the same JSON contract and allows requests from the Pages origin. Forms show an unavailable state until that URL is configured.
+Local contact and launch submissions go to `.oddly-data/enquiries.jsonl`. Use `ODDLY_INBOX_DIR` to choose a separate private storage directory. To enable those forms on GitHub Pages, set the repository Actions variable `ODDLY_ENQUIRIES_URL` to a hosted HTTPS endpoint that accepts the same JSON payload and allows requests from the Pages origin. Object 001 is a concept, and checkout is currently a launch-interest form.
